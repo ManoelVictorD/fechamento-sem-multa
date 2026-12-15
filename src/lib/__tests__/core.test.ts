@@ -244,6 +244,12 @@ describe('CSV e relatório', () => {
   it('celulaCSV neutraliza fórmula', () => {
     expect(celulaCSV('=SOMA(A1)')).toBe("'=SOMA(A1)");
     expect(celulaCSV('@cmd')).toBe("'@cmd");
+    expect(celulaCSV(' =cmd')).toBe("' =cmd");
+    expect(celulaCSV('\uFEFF=cmd')).toBe("'\uFEFF=cmd");
+    expect(celulaCSV('+cmd')).toBe("'+cmd");
+    expect(celulaCSV('-cmd')).toBe("'-cmd");
+    expect(celulaCSV('\t=cmd')).toContain("'\t=cmd");
+    expect(celulaCSV('x\r=cmd')).toBe('"x\r=cmd"');
   });
   it('exportarCSV traz cabeçalho e linhas', () => {
     const csv = exportarCSV(ESTADO_DEMO);

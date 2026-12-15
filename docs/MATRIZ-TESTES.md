@@ -20,12 +20,12 @@ exclui camada; só a ausência da superfície justifica N/A.
 | IAST | N/A — sem servidor para instrumentar |
 | SCA | npm audit (high bloqueia), Trivy fs, Socket firewall-free, Dependabot com cooldown |
 | Secret scan | Gitleaks histórico completo (trava A51) + TruffleHog `--results=verified,unknown` + secret scanning/push protection |
-| Fuzz | fast-check: `parseValor`∘`formatarBRL`, invariante 1ª+2ª = 13º, `importarCSV` com lixo |
+| Fuzz | fast-check na suíte + workflow dedicado `.github/workflows/fuzz.yml` (FUZZ_RUNS=5000, corpus de regressão em `fuzz/fuzz-core.ts`, A46 — 15/12/2026) |
 | Pentest | Superfície local/estática (ASVS L1); casos hostis em [TESTE-ADVERSARIO.md](TESTE-ADVERSARIO.md) |
-| Mutação | GAP nomeado: sem mutation testing nesta versão; dono: mantenedor; prazo: próxima auditoria do lote |
+| Mutação | GAP nomeado: sem mutation testing nesta versão; dono Pôti; prazo 2026-12-21 |
 | Property-based | fast-check (acima) |
 | Snapshot | N/A — saída é cálculo nomeado, coberta por asserções de valor; snapshot só esconderia regressão |
-| Compatibilidade | Node 24.22.3 pinado; Chromium do runner no console-check; Electron Linux no CI |
+| Compatibilidade | Node 24.24.0 pinado; Chromium do runner no console-check; Electron Linux no CI |
 | Responsivo | CSS com grade fluida e breakpoint 720px; tabela com rolagem horizontal |
 | Offline/PWA | App desktop é offline por desenho; demo web sem service worker (N/A PWA registrado) |
 | Migração/dados | Estado versionado (`versao: 1`) validado por schema; backup JSON reimportável testado |

@@ -404,8 +404,13 @@ export function notaFechamento(estado: Estado): { nota: number; rotulo: string }
 
 export function celulaCSV(valor: string): string {
   let v = valor;
-  if (/^[=+\-@\t\r]/.test(v)) v = `'${v}`;
-  if (/[";\n]/.test(v)) v = `"${v.replace(/"/g, '""')}"`;
+  // CodeQL js/incomplete-sanitization (15/12): espaço/zero-width/BOM antes
+  // de = + - @ também abre fórmula em planilha; \r/\t solitários partem a
+  // linha/célula. Neutraliza pelo primeiro caractere significativo e
+  // força aspas para " ; \n \r \t.
+  const significativo = v.replace(/^[\s\uFEFF\u200B-\u200D\u2060]+/, '');
+  if (/^[=+\-@\t\r]/.test(significativo)) v = `'${v}`;
+  if (/[";\n\r\t]/.test(v)) v = `"${v.replace(/"/g, '""')}"`;
   return v;
 }
 
