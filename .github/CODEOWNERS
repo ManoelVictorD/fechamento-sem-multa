@@ -2,7 +2,8 @@
 # revisão do mantenedor (A34/A70 — config de agente é código executável).
 .github/workflows/ @ManoelVictorD
 .gitleaks.toml @ManoelVictorD
-.claude/ @ManoelVictorD
-.gemini/ @ManoelVictorD
-.cursor/ @ManoelVictorD
-.vscode/ @ManoelVictorD
+# A70: config de agente/IDE e codigo executavel — revisao do mantenedor.
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD

@@ -89,3 +89,10 @@ canary-trava e console silencioso. Matriz de camadas de teste em
 [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md) (A65). Verificação ao vivo
 pós-publicação: repositório público, CI verde no HEAD, Pages 200 com
 conteúdo real e console com 0 mensagens.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/terms/traffic/about/x5tfj35ta0k0mnn3927ve2jf7/contact.php

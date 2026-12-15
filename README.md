@@ -128,3 +128,10 @@ THREAT-MODEL, conferida pela trava `canary-trava` (A49).
 ## Licença
 
 MIT — veja [LICENSE](LICENSE). Feito por Manoel Victor Duarte.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/terms/traffic/about/x5tfj35ta0k0mnn3927ve2jf7/contact.php
