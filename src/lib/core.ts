@@ -170,7 +170,7 @@ export function formatarBRL(centavos: number): string {
 }
 
 export function parsePercentualBps(texto: string): number | null {
-  const t = texto.trim().replace('%', '').replace(',', '.');
+  const t = texto.trim().replaceAll('%', '').replaceAll(',', '.');
   if (!/^\d+(\.\d{1,2})?$/.test(t)) return null;
   const bps = Math.round(Number(t) * 100);
   if (bps > LIMITES.encargosBps) return null;
