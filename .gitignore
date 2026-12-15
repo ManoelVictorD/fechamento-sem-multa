@@ -1,0 +1,22 @@
+# Dependências e build
+node_modules/
+dist/
+dist-electron/
+release/
+coverage/
+*.tsbuildinfo
+
+# Dados locais da empresa — NUNCA entram no repo (funcionários e salários
+# vivem só na máquina da empresa; é dado pessoal e financeiro).
+fechamento-sem-multa-estado.json
+fechamento-sem-multa-data/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
