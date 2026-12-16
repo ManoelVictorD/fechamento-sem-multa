@@ -126,3 +126,10 @@ button:not(.botao) {
   .acoes, button { display: none; }
   section { border: 0; }
 }
+
+/* Personalidade onda 3 (16/12/2026): livro caixa — direção própria, fora do esqueleto repetido. */
+body{background-image:repeating-linear-gradient(180deg,transparent 0 27px,#14532d18 27px 28px)}
+h1,h2{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:4px}
+button,.botao{border-radius:4px}
+header{border-bottom:4px solid #14532d}
