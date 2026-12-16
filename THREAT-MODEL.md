@@ -71,16 +71,6 @@ geral + desktop (D1–D5) do documento de baseline do programa (v2.21).
 - **Simulação ≠ folha**: descontos, médias, abono e casos particulares
   ficam com o contador/DP (limites honestos no README).
 
-## Canary token (A49)
-
-- **PENDENTE (ressalva registrada em 15/12/2026):** a criação do token
-  pela rota web do canarytokens.org (web bug, alerta para o e-mail de
-  monitoramento do mantenedor) foi tentada na publicação e ficou
-  aguardando aprovação do envio; nenhuma URL foi inventada e nenhuma URL
-  de canário foi acessada. Assim que o token for gerado, a URL https
-  entra aqui e no README (conferência A49 repo a repo, trava
-  `canary-trava`).
-
 ## Verificação
 
 CI em todo push: lint, typecheck, testes (unidade + fuzz + interface),

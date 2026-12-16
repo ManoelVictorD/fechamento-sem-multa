@@ -116,15 +116,6 @@ npm run build      # Electron + Vite
   vigente do seu caso é conferência do contador/DP, registrada no campo
   de fonte.
 
-## Canary token (A49)
-
-**PENDENTE (ressalva registrada em 15/12/2026):** a criação do token
-pela rota web do canarytokens.org (web bug, alerta para o e-mail de
-monitoramento do mantenedor) foi tentada na publicação e ficou aguardando
-aprovação do envio; nenhuma URL foi inventada e nenhuma URL de canário
-foi acessada. Assim que o token for gerado, a URL https entra aqui e no
-THREAT-MODEL, conferida pela trava `canary-trava` (A49).
-
 ## Licença
 
 MIT — veja [LICENSE](LICENSE). Feito por Manoel Victor Duarte.
