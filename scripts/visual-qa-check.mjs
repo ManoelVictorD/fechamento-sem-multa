@@ -67,7 +67,7 @@ if (!url) {
     let caminho = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
     if (basePrefix !== "/" && caminho.startsWith(basePrefix)) caminho = "/" + caminho.slice(basePrefix.length);
     if (caminho === "/") caminho = "/" + entry;
-    let rel = normalize(caminho.slice(1));
+    const rel = normalize(caminho.slice(1));
     let arquivo = join(dir, rel);
     // Build com base absoluta: tenta também sem o primeiro segmento.
     if (!existsSync(arquivo) && rel.includes("/")) {
@@ -97,7 +97,7 @@ function conferir(condicao, mensagem) {
 
 // Estados reais da UI: carregando (placeholder inicial), vazio e erro são
 // exercitados no navegador — implementação específica deste repositório.
-async function exercitarEstados(page, _context) {
+async function exercitarEstados(page) {
   const texto = () => page.evaluate(() => document.body.innerText);
   await page.getByLabel("Início das férias coletivas").fill("2026-12-23");
   await page.waitForTimeout(300);
@@ -192,7 +192,7 @@ try {
       conferir(ratio <= MAX_DIFF_RATIO, `${viewport.nome}: regressão visual dentro do teto`);
     }
 
-    if (viewport.nome === "desktop") await exercitarEstados(page, context);
+    if (viewport.nome === "desktop") await exercitarEstados(page);
     conferir(mensagens.length === 0, `${viewport.nome}: console/pageerror silenciosos (${mensagens.length}) ${mensagens.slice(0, 5).join(" | ")}`);
     await context.close();
   }
