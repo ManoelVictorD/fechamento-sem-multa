@@ -66,6 +66,7 @@ const ROTULO_NIVEL: Record<string, string> = {
 };
 
 export default function App() {
+  useEffect(() => { document.getElementById('carregando-inicial')?.remove(); }, []);
   const [estado, setEstado] = useState<Estado>(() => carregarLocal());
   const [mensagem, setMensagem] = useState('');
   const [csvTexto, setCsvTexto] = useState('');
@@ -306,6 +307,9 @@ export default function App() {
               </tr>
             </thead>
             <tbody>
+              {caixa.linhas.length === 0 && (
+                <tr><td colSpan={11}>Nenhum funcionário ainda — adicione abaixo ou importe o CSV da folha.</td></tr>
+              )}
               {caixa.linhas.map((l) => (
                 <tr key={l.funcionario.id}>
                   <td>{l.funcionario.apelido}{l.funcionario.funcao ? <small> · {l.funcionario.funcao}</small> : null}</td>
