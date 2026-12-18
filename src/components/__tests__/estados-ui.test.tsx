@@ -6,7 +6,7 @@ import App from '../../App';
 // Estados reais da UI (design-estados-ui): carregando no HTML inicial,
 // vazio com próxima ação e erro com recuperação — exercitados, não citados.
 describe('estados da UI — carregando, vazio e erro', () => {
-  beforeEach(() => { localStorage.clear(); document.body.innerHTML = ''; });
+  beforeEach(() => { localStorage.clear(); document.body.textContent = ''; });
 
   it('carregando: placeholder acessível no HTML inicial some ao montar', async () => {
     const html = readFileSync('index.html', 'utf-8');
