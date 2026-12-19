@@ -12,6 +12,10 @@ funcionário nunca sai da máquina.
 ▶ **Demonstração no navegador:** https://manoelvictord.github.io/fechamento-sem-multa/
 (exemplo fictício rotulado, fica só no seu navegador)
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Em dezembro, três frentes disputam a mesma quinzena:
