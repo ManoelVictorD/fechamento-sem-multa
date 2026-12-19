@@ -183,12 +183,12 @@ dependencies:
         uses:
             - 'github/codeql-action@33d7b85da1a04171e211befe2c739303b9a4c066'
     'anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56':
-        ref: 'pinned'
+        ref: 'v0.24.4'
         commit: 'sha1-dfcb83b97731532d72be422cbc51ee64adb6fd56'
         owner_id: 16208487
         repo_id: 399925381
     'actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8':
-        ref: 'pinned'
+        ref: 'v4.2.2'
         commit: 'sha1-4d101475d8b20a2381f78447822ac1eab6504dd8'
         owner_id: 44036562
         repo_id: 760702757
