@@ -2,12 +2,18 @@
 // Estado (empresa, parâmetros, plano, funcionários, checklist) num único JSON na pasta de dados
 // do usuário, escrita atômica 0600, validado com Zod no main (D2: nunca se
 // confia no renderer). Nenhuma requisição de rede é feita pelo app.
-import { app, BrowserWindow, ipcMain, session, shell } from 'electron';
+import { app, BrowserWindow, crashReporter, ipcMain, session, shell } from 'electron';
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { estadoSchema } from '../src/lib/validate';
 import { isTrustedIpcSender } from '../src/lib/ipcGuard';
+
+// Relatório de falha local (A128, ESP-08): o minidump fica no disco do
+// usuário, na pasta de dados do app. uploadToServer false significa
+// nenhum envio, nunca; envio futuro só com opt-in explícito do usuário,
+// que não existe hoje. Nada sai da máquina.
+crashReporter.start({ submitURL: '', uploadToServer: false, compress: true });
 
 const LIMITE_ESTADO_BYTES = 64 * 1024 * 1024;
 
@@ -43,7 +49,7 @@ function criarJanela(): void {
   void janela.loadFile(join(__dirname, '..', '..', 'dist', 'index.html'));
 }
 
-// Instancia unica (ESP-08): segunda abertura foca a janela existente;
+// Instância única (ESP-08): segunda abertura foca a janela existente;
 // duas instancias gravando o mesmo estado gerariam corrida e perda.
 if (!app.requestSingleInstanceLock()) {
   app.quit();
