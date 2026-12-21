@@ -298,7 +298,7 @@ export default function App() {
           />
         </label>
 
-        <div className="tabela-rolagem">
+        <div className="tabela-rolagem" tabIndex={0} role="region" aria-label="Tabela de funcionários e valores de dezembro">
           <table>
             <thead>
               <tr>

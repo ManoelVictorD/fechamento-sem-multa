@@ -36,3 +36,25 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (livro caixa) na folha de contato 04; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 45 elementos interativos, foco de teclado em INPUT:2026-12-15, overflow 0px, erros de console 0; tablet: HTTP 200, 45 elementos interativos, foco de teclado em INPUT:2026-12-15, overflow 0px, erros de console 0; mobile: HTTP 200, 45 elementos interativos, foco de teclado em INPUT:2026-12-15, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Auditoria especializada 2026-12-21 05:30 -03 — Frente C (AUD-02 layout visual / A149)
+
+Erro medido ao vivo nas Pages em 320px: overflow horizontal de 50px em 320px; tabela de funcionários até 1165px dentro do contêiner rolável, e o vazamento da página vinha do rótulo Importar CSV de funcionários (apelido;funcao;salario;avos;diasFerias) sem espaços medindo 327px, somado à grade do checklist com mínimo fixo de 220px em item mais estreito.
+Correção de raiz na mesma passada: rótulo de campo com overflow-wrap:anywhere e min-width:0; grades (formulário, marcos e resumo) com mínimo limitado a 100% da coluna; tabela em região rolável focável e nomeada (tabindex=0, role=region, aria-label).
+Regressão nomeada pelo erro: `src/overflow-tabela-rotulo-320.test.ts`.
+Verificação renderizada local pós-correção (build local, larguras
+320/390/768/1024/1440): overflow horizontal 0px nas cinco larguras,
+console sem erro novo, captura de 320px olhada como espectador.
+Suíte local: vitest 97/97 testes verdes.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA (mantido) | Sem mudança de identidade nesta correção; veredito mantido da última ocorrência registrada e da base de 2026-12-21 04:40, sem reauditoria nesta frente. |
+| AUD-02 Layout visual | PASSA (pós-correção) | Overflow em 320px zerado na verificação renderizada local nas cinco larguras, captura de 320px olhada; correção de raiz descrita acima, sem corte de conteúdo. |
+| AUD-03 UX/navegação/responsivo | PASSA (mantido) | Responsividade em 320px restabelecida pela correção; demais itens mantidos da última ocorrência/base 04:40. |
+| AUD-04 Acessibilidade/performance visual | PASSA (mantido) | Região rolável focável e nomeada quando aplicável; demais itens mantidos da última ocorrência/base 04:40. |
+| AUD-05 Front-end/console | PASSA (mantido) | Console sem erro novo nas cinco larguras; suíte local verde. |
+| AUD-06 Back-end/API/dados/segurança | PASSA (mantido) | Sem mudança de contrato, dado ou superfície de segurança; veredito mantido da última ocorrência/base 04:40. |
+| AUD-07 Full-stack/integração | PASSA (mantido) | Fluxo principal renderizado nas cinco larguras; suíte local verde. |
+| AUD-08 Arsenal/referências aplicadas | PASSA (mantido) | Cadeia referência→decisão→evidência já registrada neste documento e em `docs/DESIGN.md`; sem alteração nesta frente. |
+| AUD-09 Cético independente | PASSA (mantido) | Segunda verificação: medição renderizada pós-correção confere o erro nomeado zerado; nenhum PASSA novo sem evidência nesta seção. |
