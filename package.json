@@ -12,7 +12,7 @@
     ],
     "linux": {
       "category": "Office",
-      "description": "Validador local do fechamento de dezembro: calendário do 13º e das férias coletivas, caixa com terço e checklist eSocial — 100% local e grátis.",
+      "description": "Validador local do fechamento de dezembro: calend\u00e1rio do 13\u00ba e das f\u00e9rias coletivas, caixa com ter\u00e7o e checklist eSocial \u2014 100% local e gr\u00e1tis.",
       "icon": "build/icon.png",
       "syncDesktopName": true,
       "target": [
@@ -82,7 +82,7 @@
     "react-dom": "19.2.1",
     "zod": "4.6.7"
   },
-  "description": "Validador local do fechamento de fim de ano da PME: 2ª parcela do 13º, férias coletivas (aviso de 15 dias, início vedado em 23/24/30/31 de dezembro), caixa (13º + férias + terço) e checklist eSocial S-1200/S-1210/S-2230 — 100% local, grátis, em pt-BR.",
+  "description": "Validador local do fechamento de fim de ano da PME: 2\u00aa parcela do 13\u00ba, f\u00e9rias coletivas (aviso de 15 dias, in\u00edcio vedado em 23/24/30/31 de dezembro), caixa (13\u00ba + f\u00e9rias + ter\u00e7o) e checklist eSocial S-1200/S-1210/S-2230 \u2014 100% local, gr\u00e1tis, em pt-BR.",
   "desktopName": "Fechamento sem Multa",
   "devDependencies": {
     "@eslint/js": "9.39.2",
@@ -120,7 +120,9 @@
     "glob": "^14.0.6",
     "minimatch": "^11.0.8",
     "tar": "^8.1.7",
-    "tinypool": "2.2.0"
+    "tinypool": "2.2.0",
+    "plist": "^5.2.2",
+    "semver": "^7.8.6"
   },
   "private": true,
   "scripts": {
