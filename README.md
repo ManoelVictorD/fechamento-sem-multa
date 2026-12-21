@@ -6,7 +6,7 @@ O Fechamento sem Multa valida o calendário (aviso de 15 dias das férias
 coletivas, início vedado em 23/24/30/31 de dezembro, limites das parcelas
 do 13º), estima o caixa (13º + férias + terço) e acompanha o checklist
 **S-1200 / S-1210 / S-2230** — **100% local, gratuito, em pt-BR.**
-Nenhuma requisição de rede é feita pelo aplicativo; salário de
+A única rede do app empacotado é a checagem de atualização nas Releases do GitHub, sem dado do usuário; salário de
 funcionário nunca sai da máquina.
 
 ▶ **Demonstração no navegador:** https://manoelvictord.github.io/fechamento-sem-multa/
@@ -84,7 +84,7 @@ npm run dist       # gera AppImage + .deb (Linux) em release/
 No desktop, os dados vivem num único arquivo JSON na pasta de dados do
 usuário (escrita atômica, permissão 0600), validado por schema a cada
 leitura e escrita no processo main. O renderer nunca toca o disco
-diretamente e o app não faz nenhuma requisição de rede.
+diretamente e a única rede do app empacotado é a checagem de atualização nas Releases do GitHub, sem dado do usuário.
 
 ### Desenvolvimento
 
