@@ -22,7 +22,7 @@ exclui camada; só a ausência da superfície justifica N/A.
 | Secret scan | Gitleaks histórico completo (trava A51) + TruffleHog `--results=verified,unknown` + secret scanning/push protection |
 | Fuzz | fast-check na suíte + workflow dedicado `.github/workflows/fuzz.yml` (FUZZ_RUNS=5000, corpus de regressão em `fuzz/fuzz-core.ts`, A46 — 15/12/2026) |
 | Pentest | Superfície local/estática (ASVS L1); casos hostis em [TESTE-ADVERSARIO.md](TESTE-ADVERSARIO.md) |
-| Mutação | GAP nomeado: sem mutation testing nesta versão; dono Pôti; prazo 2026-12-21 |
+| Mutação | Mutação dirigida gratuita executando em workflow semanal e manual (`.github/workflows/mutacao.yml`, cron segunda 05:53 UTC, `npm run test:mutation` em `scripts/mutation-check.mjs`): 3 mutantes nomeados no módulo crítico `src/lib/core.ts` (dias entre datas, validação de mês e parse de valor), break declarado de 100 por cento, mutante vivo reprova com exit 1. Evidência real conferida em 2026-12-22: corrida agendada 50812555182 concluída com sucesso em 2026-12-21. Escopo honesto: mutação dirigida nomeada, não Stryker exaustivo; ampliar a lista de mutantes é a próxima subida do ratchet registrada na elevação onda 9 abaixo |
 | Property-based | fast-check (acima) |
 | Snapshot | N/A — saída é cálculo nomeado, coberta por asserções de valor; snapshot só esconderia regressão |
 | Compatibilidade | Node 24.24.0 pinado; Chromium do runner no console-check; Electron Linux no CI |
@@ -66,6 +66,7 @@ Frescor: N/A, sem dados externos versionados.
 Restante honesto: visual é screenshot desktop 1280×800 (tablet/mobile e
 estados completos do gate A94–A96 aguardam a liberação da pausa de
 design); performance é budget de bytes/load, não Lighthouse CI;
-mutação é dirigida (3 mutantes), não Stryker/mutmut exaustivo — ampliar
-é a próxima subida do ratchet. GAPs antigos da matriz seguem nomeados
-com dono/prazo acima.
+mutação é dirigida (3 mutantes), não Stryker/mutmut exaustivo, ampliar
+é a próxima subida do ratchet. O GAP antigo de mutação foi fechado em
+2026-12-22 com a evidência da corrida semanal citada na linha da
+camada, sem declarar mutação exaustiva que não rodou.
