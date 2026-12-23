@@ -144,3 +144,42 @@ header{border-bottom:4px solid #14532d}
 @media (prefers-reduced-motion:reduce){.carregando-inicial::before{animation:none}}
 
 /* AUD-02 21/12/2026: rotulo CSV sem espacos (327px) e grade do checklist vazavam 50px em 320px; quebra anywhere e minimos limitados a 100%. */
+
+/* Cores forcadas do sistema (ESP-16): o verde garrafa, o creme e o
+   coral saem e entram Canvas, CanvasText, ButtonFace, ButtonText e
+   Highlight. Nesta tela o semaforo dos marcos e dos alertas e o
+   estado principal: nivel ok, atencao e erro ganham estilo de borda
+   distinto e peso, para o prazo nunca depender so da cor da faixa. */
+@media (forced-colors: active) {
+  :root, body { background: Canvas; color: CanvasText; background-image: none; }
+  .topo { background: Canvas; color: CanvasText; border: 2px solid CanvasText; box-shadow: none; }
+  .selo, .subtitulo, .rodape, .campo small, .marco-detalhe, td small { color: CanvasText; }
+  .nota { background: Canvas; color: CanvasText; border: 2px solid Highlight; box-shadow: none; }
+  .nota span { color: CanvasText; }
+  section, .checklist li { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .aviso { background: Canvas; color: CanvasText; border: 2px solid CanvasText; }
+  .mensagem { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .marco { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .marco.nivel-ok { border: 1px solid CanvasText; }
+  .marco.nivel-atencao { border: 1px dashed CanvasText; }
+  .marco.nivel-erro { border: 2px solid CanvasText; }
+  .marco.nivel-erro .marco-data { font-weight: bold; text-decoration: underline; }
+  .alerta { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .alerta.nivel-ok { border-left: 1px solid CanvasText; }
+  .alerta.nivel-atencao { border-left: 1px dashed CanvasText; }
+  .alerta.nivel-erro { border: 2px solid CanvasText; font-weight: bold; }
+  .resumo div { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .resumo .destaque { background: Highlight; color: HighlightText; border: 2px solid Highlight; }
+  .resumo .destaque span, .resumo .destaque strong { color: HighlightText; }
+  input, textarea { background: Field; color: FieldText; border: 1px solid FieldText; }
+  input::placeholder, textarea::placeholder { color: GrayText; }
+  .checklist input[type='checkbox'] { accent-color: Highlight; outline: 1px solid CanvasText; }
+  .checklist input[type='checkbox']:checked { outline: 2px solid Highlight; }
+  .botao, button { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; box-shadow: none; }
+  .botao.secundario { background: Canvas; color: CanvasText; border: 1px dashed CanvasText; }
+  table th, table td { border-bottom: 1px solid CanvasText; color: CanvasText; }
+  .relatorio { background: Canvas; color: CanvasText; border: 1px solid CanvasText; }
+  .carregando-inicial { background: Canvas; color: CanvasText; }
+  input:focus, textarea:focus, button:focus-visible, .tabela-rolagem:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
