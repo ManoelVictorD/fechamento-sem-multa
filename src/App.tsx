@@ -219,7 +219,7 @@ export default function App() {
               }}
               aria-label="Encargos estimados em percentual"
             />
-            <small>Atual: {formatarBps(p.encargosBps)} — estimativa sua, editável.</small>
+            <small>Atual: {formatarBps(p.encargosBps)}, estimativa sua, editável.</small>
           </label>
           <label className="campo largo">
             <span>Fonte conferida (texto livre, com data)</span>
@@ -250,7 +250,7 @@ export default function App() {
             atualizar((s) => ({ ...s, plano: { ...s.plano, retornoFerias: v } })))}
           <div className="campo">
             <span>Último dia para avisar</span>
-            <strong>{estado.plano.inicioFerias ? formatarData(avisoAte(estado.plano.inicioFerias, p.avisoMinimoDias)) : '—'}</strong>
+            <strong>{estado.plano.inicioFerias ? formatarData(avisoAte(estado.plano.inicioFerias, p.avisoMinimoDias)) : '-'}</strong>
             <small>{p.avisoMinimoDias} dias antes do início planejado.</small>
           </div>
         </div>
@@ -269,7 +269,7 @@ export default function App() {
         <ul className="alertas">
           {calendario.alertas.map((a) => (
             <li key={a.titulo} className={`alerta nivel-${a.nivel}`}>
-              <strong>{ROTULO_NIVEL[a.nivel]} — {a.titulo}.</strong> {a.detalhe}
+              <strong>{ROTULO_NIVEL[a.nivel]}, {a.titulo}.</strong> {a.detalhe}
             </li>
           ))}
         </ul>
@@ -308,7 +308,7 @@ export default function App() {
             </thead>
             <tbody>
               {caixa.linhas.length === 0 && (
-                <tr><td colSpan={11}>Nenhum funcionário ainda — adicione abaixo ou importe o CSV da folha.</td></tr>
+                <tr><td colSpan={11}>Nenhum funcionário ainda, adicione abaixo ou importe o CSV da folha.</td></tr>
               )}
               {caixa.linhas.map((l) => (
                 <tr key={l.funcionario.id}>
@@ -375,10 +375,10 @@ export default function App() {
       </section>
 
       <section aria-labelledby="titulo-checklist">
-        <h2 id="titulo-checklist">Checklist eSocial — {checklist.feitos}/{checklist.total} ({checklist.percentual}%)</h2>
+        <h2 id="titulo-checklist">Checklist eSocial: {checklist.feitos}/{checklist.total} ({checklist.percentual}%)</h2>
         {checklist.vencidos.length > 0 && (
           <p className="alerta nivel-erro">
-            <strong>Erro — evento(s) vencido(s) no plano:</strong>{' '}
+            <strong>Erro, evento(s) vencido(s) no plano:</strong>{' '}
             {checklist.vencidos.map((i) => i.evento).join(', ')}. Replaneje ou transmita com o DP.
           </p>
         )}
@@ -394,7 +394,7 @@ export default function App() {
                   }))}
                   aria-label={`Marcar ${item.evento} como feito`}
                 />
-                <strong>{item.evento}</strong> — {item.descricao}
+                <strong>{item.evento}</strong>, {item.descricao}
               </label>
               <div className="grade">
                 <label className="campo">
@@ -445,7 +445,7 @@ export default function App() {
           </button>
         </div>
         <p className="rodape">
-          Fechamento sem Multa — aplicativo desktop (Electron) e demonstração web com a mesma interface.
+          Fechamento sem Multa, aplicativo desktop (Electron) e demonstração web com a mesma interface.
           Dados só nesta máquina (arquivo local no desktop, navegador na demonstração). Licença MIT.
         </p>
       </section>

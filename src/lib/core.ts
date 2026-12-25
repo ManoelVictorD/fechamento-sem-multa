@@ -125,7 +125,7 @@ export function somarDias(iso: string, dias: number): string {
 }
 
 export function formatarData(iso: string): string {
-  if (!dataValida(iso)) return '—';
+  if (!dataValida(iso)) return '-';
   const [ano, mes, dia] = iso.split('-');
   return `${dia}/${mes}/${ano}`;
 }
@@ -133,8 +133,8 @@ export function formatarData(iso: string): string {
 const DIAS_SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
 export function diaDaSemana(iso: string): string {
-  if (!dataValida(iso)) return '—';
-  return DIAS_SEMANA[new Date(paraUTC(iso)).getUTCDay()] ?? '—';
+  if (!dataValida(iso)) return '-';
+  return DIAS_SEMANA[new Date(paraUTC(iso)).getUTCDay()] ?? '-';
 }
 
 export function normalizarData(texto: string): string {
@@ -356,7 +356,7 @@ export function validarCalendario(estado: Estado): { marcos: Marco[]; alertas: A
   if (dataValida(plano.pagamentoSegunda) && dataValida(plano.inicioFerias)) {
     const distancia = Math.abs(diasEntre(plano.pagamentoSegunda, plano.inicioFerias));
     if (distancia <= 7) {
-      alertas.push({ nivel: 'atencao', titulo: 'Gargalo de dezembro: 2ª parcela e férias na mesma semana', detalhe: `São ${distancia} dia(s) entre o pagamento da 2ª parcela e o início das férias — caixa e DP disputam a mesma semana.` });
+      alertas.push({ nivel: 'atencao', titulo: 'Gargalo de dezembro: 2ª parcela e férias na mesma semana', detalhe: `São ${distancia} dia(s) entre o pagamento da 2ª parcela e o início das férias, caixa e DP disputam a mesma semana.` });
     }
   }
 
@@ -396,7 +396,7 @@ export function notaFechamento(estado: Estado): { nota: number; rotulo: string }
   nota -= Math.round((100 - checklist.percentual) / 5);
   nota = Math.max(0, Math.min(100, nota));
   const rotulo = nota >= 90 ? 'Fechamento sob controle'
-    : nota >= 70 ? 'Quase lá — revise os pontos de atenção'
+    : nota >= 70 ? 'Quase lá, revise os pontos de atenção'
       : nota >= 45 ? 'Risco de multa: corrija os erros do calendário'
         : 'Fechamento em risco alto';
   return { nota, rotulo };
@@ -492,11 +492,11 @@ export function relatorioTexto(estado: Estado): string {
   const checklist = resumoChecklist(estado);
   const nota = notaFechamento(estado);
   const linhas: string[] = [
-    `FECHAMENTO SEM MULTA — ${estado.empresa || 'empresa'} (dezembro/${p.ano})`,
-    `Data de referência: ${formatarData(p.referencia)} · Nota do fechamento: ${nota.nota}/100 — ${nota.rotulo}`,
+    `FECHAMENTO SEM MULTA, ${estado.empresa || 'empresa'} (dezembro/${p.ano})`,
+    `Data de referência: ${formatarData(p.referencia)} · Nota do fechamento: ${nota.nota}/100, ${nota.rotulo}`,
     '',
     'CALENDÁRIO',
-    ...marcos.map((m) => `- ${m.titulo}: ${formatarData(m.data)} (${diaDaSemana(m.data)})${m.diasRestantes === null ? '' : ` — ${m.diasRestantes >= 0 ? `faltam ${m.diasRestantes} dia(s)` : `passou há ${-m.diasRestantes} dia(s)`}`}`),
+    ...marcos.map((m) => `- ${m.titulo}: ${formatarData(m.data)} (${diaDaSemana(m.data)})${m.diasRestantes === null ? '' : `, ${m.diasRestantes >= 0 ? `faltam ${m.diasRestantes} dia(s)` : `passou há ${-m.diasRestantes} dia(s)`}`}`),
     '',
     'ALERTAS',
     ...alertas.map((a) => `- [${a.nivel.toUpperCase()}] ${a.titulo}. ${a.detalhe}`),
@@ -507,8 +507,8 @@ export function relatorioTexto(estado: Estado): string {
     `- Subtotal: ${formatarBRL(caixa.subtotalDezembroCentavos)} · Encargos estimados (${formatarBps(p.encargosBps)}): ${formatarBRL(caixa.encargosCentavos)}`,
     `- TOTAL a reservar: ${formatarBRL(caixa.totalDezembroCentavos)} · Já reservado: ${formatarBRL(estado.reservaAtualCentavos)} · Falta: ${formatarBRL(caixa.faltaReservarCentavos)}`,
     '',
-    `CHECKLIST eSOCIAL (${checklist.feitos}/${checklist.total} — ${checklist.percentual}%)`,
-    ...estado.checklist.map((i) => `- [${i.feito ? 'x' : ' '}] ${i.evento} — ${i.descricao}${i.dataPlanejada ? ` (planejado: ${formatarData(i.dataPlanejada)})` : ''}${i.responsavel ? ` · responsável: ${i.responsavel}` : ''}`),
+    `CHECKLIST eSOCIAL (${checklist.feitos}/${checklist.total}, ${checklist.percentual}%)`,
+    ...estado.checklist.map((i) => `- [${i.feito ? 'x' : ' '}] ${i.evento}, ${i.descricao}${i.dataPlanejada ? ` (planejado: ${formatarData(i.dataPlanejada)})` : ''}${i.responsavel ? ` · responsável: ${i.responsavel}` : ''}`),
     '',
     `Fonte/parâmetros: ${p.fonte}${p.fonteConferidaEm ? ` (conferido em ${formatarData(p.fonteConferidaEm)})` : ''}`,
     'Simulação educativa e local: não transmite eSocial, não paga nada e não substitui o contador/DP. Confira os prazos vigentes antes de agir.',
