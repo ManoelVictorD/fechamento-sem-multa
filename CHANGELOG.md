@@ -1,5 +1,10 @@
 # Changelog — Fechamento sem Multa
 
+## [Não publicado]
+
+### Corrigido
+- Afirmação de teste e baselines visuais atualizadas após a remoção de travessão do texto visível, com capturas revisadas e tetos de diff intactos (auditoria quíntupla de 2026-12-25).
+
 ## [1.0.0] — 2026-12-15
 
 ### Adicionado

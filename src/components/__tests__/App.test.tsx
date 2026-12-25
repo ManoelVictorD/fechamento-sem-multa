@@ -53,6 +53,6 @@ describe('interface do Fechamento sem Multa', () => {
   it('marcar evento do checklist atualiza o percentual', () => {
     render(<App />);
     fireEvent.click(screen.getByLabelText('Marcar S-1200 como feito'));
-    expect(screen.getByText(/Checklist eSocial,  2\/3/)).toBeTruthy();
+    expect(screen.getByText(/Checklist eSocial: 2\/3/)).toBeTruthy();
   });
 });
