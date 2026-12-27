@@ -33,6 +33,13 @@ describe('recusa local adaptativa (ESP-10)', () => {
     lim.registrarAceito();
     expect(lim.permitirChecagem()).toBe(true);
   });
+  it('construtor padrao usa relogio e sorteio reais', () => {
+    const lim = new RecusaLocalRelease();
+    expect(lim.probabilidadeAceitar()).toBe(1);
+    expect(typeof lim.permitirChecagem()).toBe('boolean');
+    lim.registrarAceito();
+    lim.registrarRecusado();
+  });
   it('depois da recusa, barra localmente ate a janela virar', () => {
     let t = 0;
     const lim = new RecusaLocalRelease({ agora: () => t, sorteio: () => 0.5 });
