@@ -28,7 +28,7 @@ describe('fuse RunAsNode desativado (ESP-08)', () => {
 
 describe('recusa local adaptativa (ESP-10)', () => {
   it('sem recusa do servico, checa normalmente', () => {
-    const lim = new RecusaLocalRelease({ sorteio: () => 0.99 });
+    const lim = new RecusaLocalRelease({ sorteio: () => 0 });
     expect(lim.permitirChecagem()).toBe(true);
     lim.registrarAceito();
     expect(lim.permitirChecagem()).toBe(true);
