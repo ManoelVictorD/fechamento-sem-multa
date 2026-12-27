@@ -109,3 +109,40 @@ keyless verificada, SBOM por SO e proveniência, macOS com
 assinatura ad-hoc. O que resta é só o impossível sem pagar,
 nomeado com fonte em `docs/DESKTOP.md`: Authenticode e
 notarização. Sem prazo escondido e sem PARCIAL disfarçado.
+
+## Passada ESP-08 a ESP-14 de 2026-12-27 (baseline A183)
+
+Base conferida: 0c2a13b. Dezembro concentra segunda parcela do
+décimo terceiro, férias coletivas e eventos do eSocial; este
+validador roda local, no desktop e na demo web, sem mandar salário
+para servidor nenhum.
+
+Vereditos, na ordem das disciplinas:
+
+- Desktop (ESP-08): PASSA pelo fuse. Quem invocar o executável
+  entregue com ELECTRON_RUN_AS_NODE definida não ganha um
+  interpretador Node: runAsNode está falso no electronFuses do
+  empacotamento, junto de enableNodeCliInspectArguments falso e
+  onlyLoadAppFromAsar verdadeiro. A trava em
+  src/lib/__tests__/a183-fuse-limitacao-particao.test.ts relê
+  package.json e electron/main.ts em todo CI e reprova se algo voltar.
+- IoT (ESP-09): N/A, porque não existe aparelho nem firmware; o
+  quadro de funcionários entra digitado ou por CSV local.
+- Cloud e SRE (ESP-10): PASSA. Conferir Release nova no GitHub é a
+  única fala de rede do app empacotado, e agora ela conta tentativas
+  e aceites em janela de 4 horas com K igual a 2, recusando
+  localmente, sem pacote na rede, quando o serviço recusa por
+  sobrecarga. Implementação em src/lib/limitacaoAtualizacao.ts,
+  ligada na abertura pelo main; a folha não espera essa checagem.
+- Ofensiva (ESP-11): N/A. Não há WebSocket autenticado para receber
+  origem estranha; dentro do app, a conversa é IPC protegido e
+  protocolo próprio.
+- Defensiva e AppSec (ESP-12): PASSA. O plano de teste foi decidido
+  antes da entrega mirando o que a leitura não pega: trava de
+  empacotamento, partição do caixa e do início vedado, fuzz da
+  importação de CSV e mutação do CI. Achado triado: salário, avos ou
+  dias negativos ficam presos no piso, sem caixa negativo silencioso.
+- Privacidade (ESP-13): PASSA, com o programa do art. 50 em
+  PRIVACY.md tratando salário e férias como o dado que são.
+- QA (ESP-14): PASSA, 8 de 8 partições de caixaFuncionario e
+  inicioVedado, da primeira parcela já paga à data inválida.

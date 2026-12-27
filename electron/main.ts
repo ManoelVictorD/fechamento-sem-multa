@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { estadoSchema } from '../src/lib/validate';
+import { RecusaLocalRelease } from '../src/lib/limitacaoAtualizacao';
 
 // Relatório de falha local (A128, ESP-08): o minidump fica no disco do
 // usuário, na pasta de dados do app. uploadToServer false significa
@@ -72,16 +73,23 @@ function registrarPermissoesNegadasPorPadrao(): void {
 // SHA256SUMS com assinatura cosign keyless verificável
 // (docs/DESKTOP.md). Sem Release ou sem rede, a checagem falha sem
 // derrubar o app e sem dado do estado na requisição.
+const recusaRelease = new RecusaLocalRelease();
+
 function verificarAtualizacoes(): void {
   if (!app.isPackaged) return;
+  // Recusa local adaptativa (A183, ESP-10): sob recusa do servico de
+  // Releases, a checagem nem chega a rede nesta abertura.
+  if (!recusaRelease.permitirChecagem()) return;
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
   autoUpdater.on('error', () => {
-    // Sem atualização disponível ou sem rede: nada a fazer nesta abertura.
+    recusaRelease.registrarRecusado();
   });
-  void autoUpdater.checkForUpdatesAndNotify().catch(() => {
-    // Mesmo tratamento do evento de erro acima.
-  });
+  void autoUpdater.checkForUpdatesAndNotify()
+    .then(() => recusaRelease.registrarAceito())
+    .catch(() => {
+      // Mesmo tratamento do evento de erro acima.
+    });
 }
 
 function criarJanela(): void {
