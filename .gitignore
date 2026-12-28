@@ -20,3 +20,8 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Ambiente local nunca entra; o exemplo documentado entra.
+.env
+.env.*
+!.env.example

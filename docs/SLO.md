@@ -18,3 +18,14 @@ por tentados mais 1). Serviço recusando por sobrecarga faz a próxima
 abertura pular a checagem sem pacote na rede; o fechamento de
 dezembro, o caixa e o checklist eSocial funcionam igual, porque são
 locais.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-28)
+
+Chamar uma pessoa pede urgência, ação possível e impacto visível ao
+mesmo tempo. Urgência é o fechamento de dezembro validando como
+certo um cálculo de décimo terceiro, férias coletivas ou eSocial que
+gera multa; ação possível é corrigir a validação, republicar ou
+orientar a não transmitir por esta tela; impacto visível é a
+empresa fechando a folha com o erro ou o aplicativo sem abrir na
+semana do fechamento. Fuzz lento, conferência visual reprovada e
+link quebrado são rotina, sem chamado.

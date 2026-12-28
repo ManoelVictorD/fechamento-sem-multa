@@ -146,3 +146,12 @@ Vereditos, na ordem das disciplinas:
   PRIVACY.md tratando salário e férias como o dado que são.
 - QA (ESP-14): PASSA, 8 de 8 partições de caixaFuncionario e
   inicioVedado, da primeira parcela já paga à data inválida.
+
+## ESP-15 a ESP-21 (2026-12-28)
+
+Matriz conferida no código e aplicada nesta passada. ESP-15 N/A:
+validação em tabelas e formulários, sem imagem de conteúdo na interface para srcset. ESP-16 PASSA: tela única do fechamento com título descritivo no index.html; empresa, calendário, caixa, checklist e relatório são seções da mesma vista. ESP-17 PASSA:
+espera de fontes do QA visual justificada no lugar e arquivo ilegível do check-links declarado; estado local já explicava a queda para o exemplo rotulado. ESP-18 PASSA: .env.example novo com CHROME_PATH, CHROMIUM_EXECUTABLE, CI e FUZZ_RUNS, e proteção de .env no .gitignore preservando o exemplo. ESP-19 PASSA: Dependency review no ci.yml apenas em pull request, fail-on-severity high e ação fixada por SHA completo. ESP-20 PASSA: O SLO registrou quando chamar uma pessoa, sempre juntando urgência, ação possível e impacto visível. ESP-21 N/A:
+validação determinística de folha e eSocial, sem treino nem modelo servido.
+
+Conferência fechada assim: ESP-15 N/A, ESP-16 PASSA, ESP-17 PASSA, ESP-18 PASSA, ESP-19 PASSA, ESP-20 PASSA, ESP-21 N/A.
